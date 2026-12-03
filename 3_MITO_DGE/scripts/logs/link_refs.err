@@ -1,0 +1,6 @@
+[M::mm_idx_gen::31.237*1.53] collected minimizers
+[M::mm_idx_gen::32.316*1.98] sorted minimizers
+[M::main::32.316*1.98] loaded/built the index for 3519 target sequence(s)
+[M::mm_mapopt_update::34.832*1.91] mid_occ = 121
+[M::mm_idx_stat] kmer size: 19; skip: 19; is_hpc: 0; #seq: 3519
+[M::mm_idx_stat::36.844*1.86] distinct minimizers: 122251943 (94.63% are singletons); average occurrences: 1.268; average spacing: 10.575; total length: 1639566980
