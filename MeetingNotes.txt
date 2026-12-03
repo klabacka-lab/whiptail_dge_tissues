@@ -1,3 +1,59 @@
+1 December 2026
+    Perry and Randy discussed the approach to create fna and faa files for the MiCFiG genes using a function from the garter snake seqcap paper. Here is the modified function that can be used as a starting point:
+
+function vcf2faa {
+# This function takes a vcf with multiple samples and turns it into fasta files (both fna and faa) for each sample
+conda activate ThamnophisPopGen
+# Prepare GFF for gffread (the gff must be in a particular format in order to work in gffread)
+python $pythonScripts/modifyGFF_gffread.py $WorkingDirectory/References/Full_VariableCDS.gff $WorkingDirectory/References/Full_VariableCDS_gffread.gff
+mkdir -p $WorkingDirectory/SNP_analysis/vcf2fasta
+cp $WorkingDirectory/variantFiltration/Full_CDS.vcf.gz $WorkingDirectory/SNP_analysis/vcf2fasta
+cd $WorkingDirectory/SNP_analysis/vcf2fasta
+gunzip Full_CDS.vcf.gz
+cp $WorkingDirectory/variantFiltration/Full_CDS.vcf.gz .
+bcftools index -f Full_CDS.vcf.gz
+bcftools query -l Full_CDS.vcf.gz > sampleList_full.txt
+
+# Add the reference to the sample list (Replace "RefSeq" with whatever the name of reference is)
+echo "RefSeq" >> sampleList.txt
+# Loop through the sample list
+while read sample
+do
+  cd $WorkingDirectory/SNP_analysis/vcf2fasta
+  mkdir -p "$sample"
+  # Create a .vcf for the sample
+  /tools/gatk-4.1.9.0/gatk --java-options "-Xmx16g" SelectVariants \
+    -R $WorkingDirectory/References/TelagGenome.fasta \
+    -V Full_CDS.vcf \
+    -O "$sample"/"$sample".vcf \
+    -sn "$sample"
+  # Insert SNPs into the reference genome (this outputs your initial fasta file, which is the size of the genome and includes sites with low mapping depth)
+  /tools/gatk-4.1.9.0/gatk --java-options "-Xmx4g" FastaAlternateReferenceMaker \
+    -R $WorkingDirectory/References/TelagGenome.fasta \
+    -V "$sample"/"$sample".vcf \
+    -O "$sample"/"$sample"_wholeGenome_wrongHeaders.fasta \
+    --use-iupac-sample "$sample"
+  # Change the fasta headers (to work in downstream programs)
+  python $pythonScripts/changeGenomeHeaders.py $WorkingDirectory/References/TelagGenome.fasta "$sample"/"$sample"_wholeGenome_wrongHeaders.fasta "$sample"/"$sample"_wholeGenome.fasta
+  # Use bedtools to mask regions with low mapping coverage
+  bedtools genomecov \
+    -ibam $WorkingDirectory/../old/WorkingDirectory_2021/mappedReadsAll/"$sample".bam -bga | \
+    awk '$4<2' | \
+    bedtools maskfasta -fi "$sample"/"$sample"_wholeGenome.fasta -bed - -fo "$sample"/"$sample"_maskedGenome_wrongHeaders.fasta
+  # Change the fasta headers again (they were modified by bedtools)
+  python $pythonScripts/changeGenomeHeaders.py $WorkingDirectory/References/TelagGenome.fasta "$sample"/"$sample"_maskedGenome_wrongHeaders.fasta "$sample"/"$sample"_maskedGenome.fasta
+  # Reduce the fasta to include only the targeted regions (-x is the outfile, -g is the infile, the last line is the reference)
+  gffread \
+    -x "$sample"/"$sample"_MiCFiG.fasta \
+    -g "$sample"/"$sample"_maskedGenome.fasta \
+    $WorkingDirectory/References/MiCFiG.gff 
+  mkdir "$sample"/Sequences
+  cd "$sample"/Sequences
+  # Translate the fasta file to get the peptide sequence
+  ~/miniconda3/bin/python3 $pythonScripts/parse_and_translate.py ../"$sample"_MiCFiG.fasta "$sample"
+done<sampleList.txt
+}
+
 15 Sep 2026
     Perry and Randy met and discussed status of the project. Perry has re-ran all of the gene count scripts, and is now ready to do differential gene expression analyses. Looking at the sample information, I pointed out that I need to confirm whether "RLK063" was the individual actually used. However, it is certain that the locality for that individual is TX, Culberson.\
     For DEG analysis, we will perform two analysis types: (1) Comparing tissue types for ONLY Culberson, TX samples (2) Comparing populations for ONLY SM tissue.
