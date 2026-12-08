@@ -1,3 +1,15 @@
+8 December 2026
+    Perry got a genome file for each fasta, masked the fastas using the read depth from the bam files, and filtered down to just the MicFiG genes. Now he is going to go upstream a little bit to use the full masked genomes and convert those into CDS (coding) only genomes. Then filter those down to the MiCFiG genes. Here is the code I used previously for this (using gffread):
+  # Reduce the fasta to include only the targeted regions (-x is the outfile, -g is the infile, the last line is the reference)
+  gffread \
+    -x "$sample"/"$sample"_maskedCDS.fasta \
+    -g "$sample"/"$sample"_maskedGenome.fasta \
+    $WorkingDirectory/References/Full_VariableCDS_gffread.gff 
+  mkdir "$sample"/Sequences
+  # Translate the fasta file to get the peptide sequence
+  ~/miniconda3/bin/python3 $pythonScripts/parse_and_translate.py ../"$sample"_maskedCDS.fasta "$sample"
+done<sampleList.txt
+
 1 December 2026
     Perry and Randy discussed the approach to create fna and faa files for the MiCFiG genes using a function from the garter snake seqcap paper. Here is the modified function that can be used as a starting point:
 
