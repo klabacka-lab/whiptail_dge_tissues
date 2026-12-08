@@ -101,3 +101,7 @@ sbatch --wait 07_merge_snp_tables.sh $WORKDIR
 #    bash 08_biogrid_fetch.sh $WORKDIR      (see README_BIOGRID.md)
 #steps 09-10: filter to mito-nuclear interactions and annotate all SNPs
 sbatch --wait 09_10_annotate.sh $WORKDIR
+
+#make one masked gene fasta per sample per reference (one array task per sample)
+N=$(ls $WORKDIR/haplotype/Marm/mito_dge/*_marm_dedup.bam | wc -l)
+sbatch --wait --array=0-$((N-1)) 11_masked_fastas.sh $WORKDIR
