@@ -4,3 +4,17 @@
 [M::mm_mapopt_update::34.832*1.91] mid_occ = 121
 [M::mm_idx_stat] kmer size: 19; skip: 19; is_hpc: 0; #seq: 3519
 [M::mm_idx_stat::36.844*1.86] distinct minimizers: 122251943 (94.63% are singletons); average occurrences: 1.268; average spacing: 10.575; total length: 1639566980
+[M::worker_pipeline::13519.848*8.82] mapped 78 sequences
+[M::main] Version: 2.28-r1209
+[M::main] CMD: minimap2 -cx asm5 --cs -t 16 -K 2g -o /home/vanwper/nobackup/autodelete/dge_tesselatus/references/ref_link/sept_to_marm.paf /home/vanwper/nobackup/autodelete/dge_tesselatus/references/AspMarm/AspMarm.fasta /home/vanwper/nobackup/autodelete/dge_tesselatus/references/AspSept/AspSept.fasta
+[M::main] Real time: 13520.265 sec; CPU: 119276.759 sec; Peak RSS: 39.300 GB
+2026-12-03 04:01:56 [INFO]  Read the chain file "/home/vanwper/nobackup/autodelete/dge_tesselatus/references/ref_link/sept_to_marm.chain" 
+2026-12-03 04:02:15 [INFO]  Filter out variants [reference_allele == alternative_allele] ...
+2026-12-03 04:02:15 [INFO]  Updating contig field ... 
+2026-12-03 04:02:15 [INFO]  Lifting over ... 
+2026-12-03 04:03:34 [INFO]  Total entries: 5469916
+2026-12-03 04:03:34 [INFO]  Failed to map: 5272322
+Writing to /tmp/bcftools-sort.ACHEM5
+Merging 1 temporary files
+Cleaning
+Done
