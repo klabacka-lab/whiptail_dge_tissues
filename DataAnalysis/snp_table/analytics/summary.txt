@@ -1,0 +1,59 @@
+Marm allele fraction summary
+0.5 = balanced, above 0.5 = marm biased, below 0.5 = sept biased
+
+Rows analyzed (depth >= 10): 182056
+Genes analyzed: 831
+Overall mean marm_frac: 0.5068
+Overall median marm_frac: 0.5
+
+By reference genome:
+ REF_GENOME   mean median      n
+       marm 0.4884 0.4939  71105
+       sept 0.5186 0.5000 110951
+
+Interacting (1) vs non-interacting (0), one value per gene:
+ Interaction_Binary mean(mean_frac) median(mean_frac) n()
+                  0          0.5090            0.5089 719
+                  1          0.5068            0.5096 112
+Wilcoxon p-value: 0.766
+
+Interacting genes by tissue:
+ Tissue mean(mean_frac) median(mean_frac) n()
+      H          0.5130            0.5142 112
+      L          0.5208            0.5199 110
+     SM          0.5006            0.4989 111
+
+Interacting genes by interaction type:
+ Interaction_Type mean(mean_frac) median(mean_frac) n()
+                P          0.5072            0.5103 108
+               PD          0.4869            0.4869   1
+               PR          0.5002            0.5072   3
+
+Interacting genes by sublocalization:
+ SubLocalization mean(mean_frac) median(mean_frac) n()
+             IMS          0.4911            0.5001   4
+             MIM          0.5056            0.5095  76
+             MOM          0.5178            0.5187  10
+          Matrix          0.5156            0.5153  20
+        Membrane          0.4449            0.4449   2
+
+Interacting genes by OXPHOS complex:
+ complex mean(mean_frac) median(mean_frac) n()
+      CI          0.4907            0.5067  26
+    CIII          0.4800            0.4683   7
+     CIV          0.5340            0.5250   9
+
+Significant sites (binomial test, BH adjusted p < 0.05):
+            bias      n percent
+            marm  11950   6.564
+ not significant 159280  87.490
+            sept  10826   5.947
+
+Significant sites by reference genome:
+ REF_GENOME            bias     n percent
+       marm            marm  3150   4.430
+       marm not significant 63572  89.406
+       marm            sept  4383   6.164
+       sept            marm  8800   7.931
+       sept not significant 95708  86.262
+       sept            sept  6443   5.807

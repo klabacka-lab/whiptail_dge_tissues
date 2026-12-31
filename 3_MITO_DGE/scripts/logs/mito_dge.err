@@ -1,0 +1,48 @@
+── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
+✔ dplyr     1.2.1     ✔ readr     2.2.0
+✔ forcats   1.0.1     ✔ stringr   1.6.0
+✔ ggplot2   4.0.5     ✔ tibble    3.3.1
+✔ lubridate 1.9.5     ✔ tidyr     1.3.2
+✔ purrr     1.2.2     
+── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
+✖ dplyr::filter() masks stats::filter()
+✖ dplyr::lag()    masks stats::lag()
+ℹ Use the conflicted package (<http://conflicted.r-lib.org/>) to force all conflicts to become errors
+Rows: 182103 Columns: 20
+── Column specification ────────────────────────────────────────────────────────
+Delimiter: ","
+chr (14): Tissue, County, IND_ID, REF_GENOME, CHROM, REF_ALLELE, ALT_ALLELE,...
+dbl  (6): START, END, REF_ALLELE_DEPTH, ALT_ALLELE_DEPTH, Delta, Interaction...
+
+ℹ Use `spec()` to retrieve the full column specification for this data.
+ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.
+`summarise()` has regrouped the output.
+ℹ Summaries were computed grouped by GENE and Interaction_Binary.
+ℹ Output is grouped by GENE.
+ℹ Use `summarise(.groups = "drop_last")` to silence this message.
+ℹ Use `summarise(.by = c(GENE, Interaction_Binary))` for per-operation grouping
+  (`?dplyr::dplyr_by`) instead.
+`summarise()` has regrouped the output.
+ℹ Summaries were computed grouped by GENE and Tissue.
+ℹ Output is grouped by GENE.
+ℹ Use `summarise(.groups = "drop_last")` to silence this message.
+ℹ Use `summarise(.by = c(GENE, Tissue))` for per-operation grouping
+  (`?dplyr::dplyr_by`) instead.
+`summarise()` has regrouped the output.
+ℹ Summaries were computed grouped by GENE and Interaction_Type.
+ℹ Output is grouped by GENE.
+ℹ Use `summarise(.groups = "drop_last")` to silence this message.
+ℹ Use `summarise(.by = c(GENE, Interaction_Type))` for per-operation grouping
+  (`?dplyr::dplyr_by`) instead.
+`summarise()` has regrouped the output.
+ℹ Summaries were computed grouped by GENE and SubLocalization.
+ℹ Output is grouped by GENE.
+ℹ Use `summarise(.groups = "drop_last")` to silence this message.
+ℹ Use `summarise(.by = c(GENE, SubLocalization))` for per-operation grouping
+  (`?dplyr::dplyr_by`) instead.
+`summarise()` has regrouped the output.
+ℹ Summaries were computed grouped by GENE and complex.
+ℹ Output is grouped by GENE.
+ℹ Use `summarise(.groups = "drop_last")` to silence this message.
+ℹ Use `summarise(.by = c(GENE, complex))` for per-operation grouping
+  (`?dplyr::dplyr_by`) instead.
