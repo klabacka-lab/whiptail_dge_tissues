@@ -1,0 +1,9 @@
+marm SNPs, all filtered:            103259
+marm SNPs, outside MiCFiG genes:    98912
+marm SNPs, outside MitoCarta genes: 98457
+marm SNPs, in a non-mito gene:      51242
+sept SNPs, all filtered:            103034
+sept SNPs, outside MiCFiG genes:    96474
+sept SNPs, outside MitoCarta genes: 95705
+sept SNPs, in a non-mito gene:      82928
+Wrote /home/vanwper/nobackup/autodelete/dge_tesselatus/analysis/snp_tables/all_nonmito_snps.csv.gz with 2169620 rows

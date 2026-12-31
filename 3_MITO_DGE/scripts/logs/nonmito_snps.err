@@ -1,0 +1,18 @@
+***** WARNING: File /home/vanwper/nobackup/autodelete/dge_tesselatus/variants/marm/filtered/filtered_HFStep5.vcf.gz has inconsistent naming convention for record:
+Scaffold_1966;HRSCAF=2144	18774	.	G	T	28.4	PASS	.	GT:GQ:DP:AD:VAF:PL	./.:.:.:.:.:.	./.:.:.:.:.:.	./.:.:.:.:.:.	0/1:23:19:6,13:0.684211:25,0,25	0/1:21:11:3,8:0.727273:24,0,24	./.:6:2:0,2:1:19,4,0	0/1:25:54:27,27:0.5:28,0,28	0/1:23:12:5,7:0.583333:25,0,26	./.:.:.:.:.:.	0/1:23:22:6,16:0.727273:26,0,25	0/1:24:16:5,11:0.6875:26,0,27	./.:.:.:.:.:.	0/1:22:21:7,14:0.666667:24,0,24	./.:13:5:0,5:1:28,13,0	0/1:20:11:3,8:0.727273:24,0,22	./.:.:.:.:.:.	./.:.:.:.:.:.	./.:.:.:.:.:.	./.:.:.:.:.:.	./.:.:.:.:.:.	./.:.:.:.:.:.	./.:.:.:.:.:.	./.:19:3:1,2:0.666667:21,0,22	./.:.:.:.:.:.	0/1:22:35:9,25:0.714286:26,0,23	./.:.:.:.:.:.	./.:.:.:.:.:.
+
+***** WARNING: File /home/vanwper/nobackup/autodelete/dge_tesselatus/variants/marm/filtered/filtered_HFStep5.vcf.gz has inconsistent naming convention for record:
+Scaffold_1966;HRSCAF=2144	18774	.	G	T	28.4	PASS	.	GT:GQ:DP:AD:VAF:PL	./.:.:.:.:.:.	./.:.:.:.:.:.	./.:.:.:.:.:.	0/1:23:19:6,13:0.684211:25,0,25	0/1:21:11:3,8:0.727273:24,0,24	./.:6:2:0,2:1:19,4,0	0/1:25:54:27,27:0.5:28,0,28	0/1:23:12:5,7:0.583333:25,0,26	./.:.:.:.:.:.	0/1:23:22:6,16:0.727273:26,0,25	0/1:24:16:5,11:0.6875:26,0,27	./.:.:.:.:.:.	0/1:22:21:7,14:0.666667:24,0,24	./.:13:5:0,5:1:28,13,0	0/1:20:11:3,8:0.727273:24,0,22	./.:.:.:.:.:.	./.:.:.:.:.:.	./.:.:.:.:.:.	./.:.:.:.:.:.	./.:.:.:.:.:.	./.:.:.:.:.:.	./.:.:.:.:.:.	./.:19:3:1,2:0.666667:21,0,22	./.:.:.:.:.:.	0/1:22:35:9,25:0.714286:26,0,23	./.:.:.:.:.:.	./.:.:.:.:.:.
+
+***** WARNING: File /home/vanwper/nobackup/autodelete/dge_tesselatus/variants/marm/filtered/mitocarta_genes.bed has inconsistent naming convention for record:
+Scaffold_2830;HRSCAF=3068	379	1486	NPS3A	Q9UFN0
+
+***** WARNING: File /home/vanwper/nobackup/autodelete/dge_tesselatus/variants/marm/filtered/mitocarta_genes.bed has inconsistent naming convention for record:
+Scaffold_2830;HRSCAF=3068	379	1486	NPS3A	Q9UFN0
+
+***** WARNING: File /home/vanwper/nobackup/autodelete/dge_tesselatus/variants/marm/filtered/all_genes.bed.gz has inconsistent naming convention for record:
+Scaffold_1030;HRSCAF=1121	411	829	AT10D
+
+***** WARNING: File /home/vanwper/nobackup/autodelete/dge_tesselatus/variants/marm/filtered/all_genes.bed.gz has inconsistent naming convention for record:
+Scaffold_1030;HRSCAF=1121	411	829	AT10D
+

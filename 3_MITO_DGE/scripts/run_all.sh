@@ -110,3 +110,6 @@ mamba deactivate
 # #make one masked gene fasta per sample per reference (one array task per sample)
 # N=$(ls $WORKDIR/haplotype/Marm/mito_dge/*_marm_dedup.bam | wc -l)
 # sbatch --wait --array=0-$((N-1)) 11_masked_fastas.sh $WORKDIR
+
+# #make a SNP table for non-mito genes (same columns as the annotated mito table)
+# sbatch --wait 13_nonmito_snp_table.sh $WORKDIR
